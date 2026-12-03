@@ -5,22 +5,39 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
-      - uses: android-actions/setup-android@v3
+          java-version: '17'
+
+      - name: Accept Android SDK licenses (SDK is preinstalled on the runner)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
       - name: Build release APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
       - uses: actions/upload-artifact@v4
         with:
           name: PrismRush3D-APK
           path: android/app/build/outputs/apk/release/*.apk
+
+      - name: Publish APK as GitHub release (direct download on the phone)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk PrismRush3D.apk
+          gh release create "build-${{ github.run_number }}" PrismRush3D.apk \
+            --title "Prism Rush 3D - Build ${{ github.run_number }}" \
+            --notes "APK direkt auf dem Handy herunterladen und installieren (Unbekannte Quellen erlauben)."

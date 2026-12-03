@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05030f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Prism Rush 3D</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <div id="hud" class="hide">
+    <div id="topbar"><div id="pbar"><i id="pfill"></i></div><b id="ptxt">0%</b></div>
+    <div id="att">Versuch 1</div>
+    <div id="prac" class="hide">ÜBUNGSMODUS</div>
+    <button id="bpause" aria-label="Pause"><i></i><i></i></button>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="logo">PRISM<span>RUSH</span></div>
+    <div class="tag3d">3D</div>
+    <div class="tap">TIPPEN ZUM STARTEN</div>
+  </div>
+
+  <div id="menu" class="screen hide">
+    <div class="logo">PRISM<span>RUSH 3D</span></div>
+    <div class="col">
+      <button class="btn" id="bplay"><span>Spielen</span></button>
+      <div class="row"><button class="btn alt small" id="bskins"><span>Farben</span></button><button class="btn alt small" id="bset"><span>Optionen</span></button></div>
+    </div>
+  </div>
+
+  <div id="select" class="screen hide">
+    <h2>LEVEL WÄHLEN</h2>
+    <div id="cards"></div>
+    <div class="row"><button class="tog" id="pracToggle">Übungsmodus (Checkpoints)</button><button class="btn alt small" id="selBack"><span>Zurück</span></button></div>
+  </div>
+
+  <div id="skins" class="screen hide">
+    <h2>FARBEN</h2>
+    <div class="col" style="align-items:center">
+      <div class="row" id="skA"></div>
+      <div class="row" id="skB"></div>
+      <div style="opacity:.8;font-size:max(12px,2.6vh)">Oben: Körper · Unten: Kern &amp; Spur</div>
+      <button class="btn alt small" id="skBack"><span>Fertig</span></button>
+    </div>
+  </div>
+
+  <div id="settings" class="screen hide">
+    <h2>OPTIONEN</h2>
+    <div class="setgrid">
+      <label>Grafik</label><div class="row" id="sQ" style="justify-content:flex-start;gap:0"></div>
+      <label>Kamera</label><div class="row" id="sC" style="justify-content:flex-start;gap:0"></div>
+      <label>Musik</label><input type="range" id="sM" min="0" max="100">
+      <label>Effekte</label><input type="range" id="sE" min="0" max="100">
+      <label>Vibration</label><div class="row" id="sV" style="justify-content:flex-start;gap:0"></div>
+      <label>Kamerawackeln</label><div class="row" id="sS" style="justify-content:flex-start;gap:0"></div>
+      <label>FPS anzeigen</label><div class="row" id="sF" style="justify-content:flex-start;gap:0"></div>
+      <label>Fortschritt</label><div><button class="tog" id="sReset">Zurücksetzen</button></div>
+    </div>
+    <div style="margin-top:1.6vh"><button class="btn alt small" id="stBack"><span>Fertig</span></button></div>
+  </div>
+
+  <div id="pause" class="screen hide">
+    <h2>PAUSE</h2>
+    <div class="col" style="min-width:min(60vw,340px)">
+      <button class="btn" id="presume"><span>Weiter</span></button>
+      <button class="btn alt small" id="prestart"><span>Neustart</span></button>
+      <button class="tog" id="pracBtn">Übungsmodus</button>
+      <button class="btn alt small" id="pmenu"><span>Hauptmenü</span></button>
+    </div>
+  </div>
+
+  <div id="win" class="screen hide">
+    <div id="wst"></div>
+    <div class="row"><button class="btn" id="wnext"><span>Nächstes Level</span></button><button class="btn alt small" id="wagain"><span>Nochmal</span></button><button class="btn alt small" id="wmenu"><span>Menü</span></button></div>
+  </div>
+  <div id="fps" class="hide"></div>
+</div>
+<div id="rotate" class="hide">Bitte das Handy quer halten ↻</div>
+<div id="err" class="hide"></div>
+<script>window.PR_LEVELS=/*__LEVELS__*/;</script>
+<script>/*__SIM__*/</script>
+<script>/*__RENDER__*/</script>
+<script>/*__AUDIO__*/</script>
+<script>/*__GAME__*/</script>
+</body>
+</html>
